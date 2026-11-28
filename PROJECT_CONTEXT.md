@@ -2,7 +2,7 @@
 
 ## Scop
 
-Autorul dezvolta o disertatie de master despre controlul inteligent al unui brat robotic prin recunoastere faciala si gesturi. Implementarea trebuie sa fie demonstrabila, masurabila si sigura. Se incepe cu un MVP format din camera, autorizare faciala si un singur servo, apoi se extinde gradual.
+Autorul dezvolta o disertatie de master despre controlul inteligent al unui brat robotic prin recunoastere faciala si gesturi. Implementarea trebuie sa fie demonstrabila, masurabila si sigura. Se incepe cu un MVP format din camera, autorizare faciala si un singur servo, apoi se extinde gradual catre configuratia tinta de 14 grade de libertate si 14 actuatoare.
 
 ## Hardware disponibil
 
@@ -15,7 +15,22 @@ Autorul dezvolta o disertatie de master despre controlul inteligent al unui brat
   - alimentare: 5 V;
   - masa: GND.
 
-Servo-ul actual este potrivit numai pentru calibrare si demonstratie fara sarcina. Un brat robotic cu mai multe articulatii va necesita servomotoare potrivite, sursa separata, masa comuna, driver PWM (de exemplu PCA9685), buton de oprire de urgenta si limite mecanice.
+Servo-ul actual este potrivit numai pentru calibrare si demonstratie fara sarcina. Configuratia tinta are 14 grade de libertate, fiecare articulatie fiind actionata separat:
+
+| Componenta | Grade de libertate | Actuatoare |
+| --- | ---: | ---: |
+| Cot | 2 | 2 servo-uri |
+| Incheietura / baza palmei | 2 | 2 servo-uri |
+| Deget mare | 2 | 2 microservo-uri |
+| Aratator | 2 | 2 microservo-uri |
+| Mijlociu | 2 | 2 microservo-uri |
+| Inelar | 2 | 2 microservo-uri |
+| Deget mic | 2 | 2 microservo-uri |
+| **Total** | **14** | **14 actuatoare** |
+
+Bratul complet va necesita servomotoare potrivite, sursa separata dimensionata
+pentru curentul simultan al celor 14 actuatoare, masa comuna, driver PWM
+(de exemplu PCA9685), buton de oprire de urgenta si limite mecanice.
 
 ## Cod sursa existent
 
